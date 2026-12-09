@@ -8,8 +8,9 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'assets/**/*'],
+      includeAssets: ['favicon.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'assets/**/*'],
       manifest: {
+        id: './',
         name: 'OGame Offline — Galactic Command',
         short_name: 'OGame Offline',
         description: 'Offline mobile space strategy game with 4 Lifeforms races, 6-round combat, and autonomous Bot AI & Diplomacy.',
@@ -21,16 +22,22 @@ export default defineConfig({
         scope: './',
         icons: [
           {
-            src: 'assets/pwa_app_icon.webp',
-            sizes: '256x256',
-            type: 'image/webp',
-            purpose: 'any maskable'
+            src: 'pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any'
           },
           {
-            src: 'favicon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
+            src: 'pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
             purpose: 'any'
+          },
+          {
+            src: 'pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable'
           }
         ]
       },
