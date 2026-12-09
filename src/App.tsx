@@ -23,6 +23,7 @@ import { ScienceLifeformsView } from './ui/ScienceLifeformsView';
 import { DiplomacyMessagesView } from './ui/DiplomacyMessagesView';
 import { TradeEconomyView } from './ui/TradeEconomyView';
 import { ShopVipView } from './ui/ShopVipView';
+import { StatsBonusView } from './ui/StatsBonusView';
 import { ASSET_APP_ICON } from './ui/assets';
 
 export const App: React.FC = () => {
@@ -30,6 +31,7 @@ export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<MainTab>('overview');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
+  const [statsOpen, setStatsOpen] = useState(false);
 
   const hasGame = Boolean(store.state && store.humanPlayer && store.activePlanet);
   useEffect(() => {
@@ -72,6 +74,7 @@ export const App: React.FC = () => {
         onSelectPlanet={store.selectPlanet}
         onTogglePause={store.togglePause}
         onOpenShop={() => setShopOpen(true)}
+        onOpenStats={() => setStatsOpen(true)}
         onOpenSettings={() => setSettingsOpen(true)}
       />
 
@@ -95,6 +98,7 @@ export const App: React.FC = () => {
       />
 
       {shopOpen && <ShopVipView store={store} onClose={() => setShopOpen(false)} />}
+      {statsOpen && <StatsBonusView store={store} onClose={() => setStatsOpen(false)} />}
 
       {settingsOpen && (
         <SettingsModal

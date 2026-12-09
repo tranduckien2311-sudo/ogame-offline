@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pause, Play, Settings, Zap, AlertTriangle, ChevronDown, Gem } from 'lucide-react';
+import { Pause, Play, Settings, Zap, AlertTriangle, ChevronDown, Gem, BarChart3 } from 'lucide-react';
 import { GameState, Planet, Player } from '../types/game';
 import { getProductionPerHour, getStorageCapacity } from '../engine/formulas';
 import { getLifeformBonuses } from '../engine/lifeforms';
@@ -16,6 +16,7 @@ interface TopBarProps {
   onSelectPlanet: (planetId: string) => void;
   onTogglePause: () => void;
   onOpenShop: () => void;
+  onOpenStats: () => void;
   onOpenSettings: () => void;
 }
 
@@ -29,6 +30,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onSelectPlanet,
   onTogglePause,
   onOpenShop,
+  onOpenStats,
   onOpenSettings,
 }) => {
   const lfBonuses = getLifeformBonuses(activePlanet);
@@ -107,6 +109,15 @@ export const TopBar: React.FC<TopBarProps> = ({
             >
               {state.paused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
               <span>{state.paused ? 'Dừng' : `x${state.settings.ecoSpeed}`}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenStats}
+              className="p-1.5 rounded-xl bg-space-800 border border-space-700 text-cyan-300 hover:border-cyan-500/50"
+              title="Thống kê Rate & Tổng Bonus"
+            >
+              <BarChart3 className="w-4 h-4" />
             </button>
 
             <button
